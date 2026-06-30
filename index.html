@@ -245,11 +245,9 @@
       <h2>Abstract</h2>
       <div class="abstract">
         <p>
-          Large-scale aerial 3D Gaussian Splatting often suffers from sparse geometric
-          initialization, facade blind spots, and imbalanced rendering workloads caused
-          by restricted nadir observations. DPGS combines dense co-visibility geometric
-          initialization, observation-density-balanced partitioning, and diffusion-guided
-          side-view supervision to improve reconstruction quality in weakly observed regions.
+          High-fidelity reconstruction of large-scale aerial scenes using 3DGS confronts dual challenges: restricted nadir views result in facade "blind spots" and geometric collapse in textureless regions, while the massive scale of high-resolution data induces severe computational load imbalance during parallel training. In this paper, we propose DPGS, a holistic framework that orchestrates visual foundation model priors and generative diffusion priors to achieve robust reconstruction. First, we introduce a foundation model-driven pixel-wise dense initialization to mitigate geometric incompleteness from sparse SfM points, effectively preventing floating artifacts in weak-texture areas. 
+Second, to address computational bottlenecks, we propose observation density balanced partitioning method. By formulating a graph partitioning problem weighted by feature track lengths and observation frequency, we dynamically balance the rendering load across sub-blocks. 
+Finally, we devise a diffusion-prior guided geometry completion mechanism. Leveraging a 3D-aware diffusion model with spiraling side-view sampling, we recover textures for unobserved facade blind spots. DPGS achieves state-of-the-art rendering quality, geometric completeness, and efficiency across standard benchmarks and a self-collected dataset.
         </p>
       </div>
     </section>
@@ -296,26 +294,6 @@
       </div>
     </section>
 
-    <section>
-      <h2>Qualitative Results</h2>
-
-      <div class="grid-2">
-        <div class="figure">
-          <img src="assets/img/qualitative.png" alt="Qualitative comparisons">
-          <p class="caption">
-            Comparisons on benchmark and self-collected aerial scenes.
-          </p>
-        </div>
-
-        <div class="figure">
-          <img src="assets/img/geometry.png" alt="Geometry comparison">
-          <p class="caption">
-            Geometry evaluation in facade blind spots.
-          </p>
-        </div>
-      </div>
-    </section>
-
 
     <section id="citation">
       <h2>Citation</h2>
@@ -323,9 +301,7 @@
       <pre class="citation">@inproceedings{zhang2026dpgs,
   title     = {DPGS: A Diffusion-Prior-Guided Framework for Large-Scale 3D Gaussian Splatting Reconstruction},
   author    = {Zhang, Shidong and Li, Shuaixin and Qi, Juntong and Zhang, Haoxin and Zhang, Xiao and Zhu, Xiaozhou and Yao, Wen},
-  booktitle = {European Conference on Computer Vision},
-  year      = {2026}
-}</pre>
+</pre>
     </section>
 
     <footer>
